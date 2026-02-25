@@ -1,7 +1,8 @@
-pub mod accounts;
 pub mod config;
-pub mod errors;
-pub mod model;
-pub mod providers;
-pub mod reports;
-pub mod service;
+pub mod error;
+
+pub use config::{Config, ConfigStore};
+
+pub fn greeting(user_name: &str) -> String {
+    format!("Hello, {user_name}!")
+}

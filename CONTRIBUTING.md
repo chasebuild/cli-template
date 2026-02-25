@@ -1,54 +1,22 @@
 # Contributing
 
-Thanks for helping improve Fuelcheck CLI. This guide covers the local dev setup, style, and test expectations.
+Thanks for helping improve this Rust CLI template. Contributions should keep the project lean and easy to copy-paste into downstream projects.
 
-**Prerequisites**
-- Rust stable with 2024 edition support.
-- Standard Rust tooling (`cargo`, `rustfmt`, `clippy`).
+## Local setup
 
-**Local Setup**
-Build the binary:
-```bash
-cargo build --workspace
-```
+- `cargo fetch`
+- `cargo fmt` (or `cargo format` using the provided alias)
+- `cargo lint` to run `clippy` with workspace-wide settings
+-
+- `cargo test`
 
-Run the CLI in dev mode:
-```bash
-cargo run -p fuelcheck-cli -- --help
-```
+## Development workflow
 
-**Development Workflow**
-- Keep changes focused and scoped to a single goal.
-- Add or update tests when behavior changes.
-- Avoid committing secrets or real credentials.
+1. Work on a feature branch with focused commits.
+2. Keep changes localized to a single behavior (e.g., add a command, update a prompt).
+3. Run `cargo format` followed by `cargo lint` and `cargo test` before submitting.
 
-**Style**
-Format and lint before submitting:
-```bash
-cargo fmt --all
-cargo clippy --all-targets --all-features
-```
+## Testing
 
-**Tests**
-Run the test suite:
-```bash
-cargo test --workspace
-```
-If you add provider integrations that require live credentials, keep tests unit-level and avoid network calls where possible.
-
-**Adding a Provider**
-Checklist for a new provider implementation:
-- Add a new provider module in `core/src/providers/`.
-- Update `ProviderId` and `ProviderSelector` in `core/src/providers/mod.rs`.
-- Register the provider in `ProviderRegistry::new` in `core/src/providers/mod.rs`.
-- Add any required config fields to `core/src/config.rs` if needed.
-- Ensure `fuelcheck-cli usage --provider <id>` works for the new provider.
-
-**Reporting Issues**
-Please include:
-- The exact command you ran.
-- The output (redact tokens and personal data).
-- Your OS and Rust version.
-
-**Security**
-Do not share tokens, cookies, or API keys. Redact logs and config files before posting.
+- Use `cargo test` for the regular suite.
+- Provide unit coverage for new commands when reasonable; avoid relying on network or provider credentials.
